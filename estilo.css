@@ -1,0 +1,242 @@
+/* --- 0. Configuración Global y Colores --- */
+:root {
+    --color-bg: #0a0a0c; /* Fondo casi negro */
+    --color-text: #c8c8c8; /* Texto principal (gris claro) */
+    --color-gold: #c89b3c; /* Acento dorado */
+    --color-border: #3c3c44; /* Borde sutil (gris oscuro) */
+    --font-title: 'Cinzel', serif; /* Fuente para títulos (parecida a la de LoL) */
+    --font-body: 'Lato', sans-serif; /* Fuente para cuerpo de texto */
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Evita scroll horizontal */
+}
+
+/* --- 1. Banner Superior --- */
+.banner {
+    position: relative; /* Clave para superponer el texto */
+    width: 100%;
+    height: 450px; /* Puedes ajustar esta altura */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 2px solid var(--color-gold); /* Línea dorada divisoria */
+}
+
+.banner-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Hace que la imagen cubra todo el espacio */
+    opacity: 0.25; /* Oscurece la imagen de fondo */
+    z-index: 1; /* La manda detrás del contenido */
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2; /* Pone el texto por delante */
+}
+
+.banner h1 {
+    font-family: var(--font-title);
+    color: var(--color-gold);
+    font-size: 3.5rem; /* Tamaño grande */
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 0;
+    text-transform: uppercase; /* Todo en mayúsculas */
+}
+
+.banner h4 {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin: 5px 0 0 0;
+}
+
+/* --- 2. Contenido Principal (Layout con CSS Grid) --- */
+.main-content {
+    display: grid;
+    /* Define 3 columnas: 1fr (flexible), 2fr (el doble de ancha), 1fr */
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 40px; /* Espacio entre columnas */
+    max-width: 1400px; /* Ancho máximo del contenido */
+    margin: 50px auto; /* Centra el contenido en la página */
+    padding: 0 20px;
+}
+
+/* --- 3. Columna Izquierda --- */
+.left-column {
+    text-align: center;
+}
+
+.left-column h5 {
+    font-family: var(--font-title);
+    color: var(--color-gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 10px;
+}
+
+.side-image {
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--color-border);
+}
+
+/* --- 4. Columna Central --- */
+.center-column {
+    text-align: center;
+}
+
+/* Cita */
+.quote-section {
+    margin-bottom: 50px;
+}
+
+.circular-image {
+    border-radius: 50%; /* La clave para la imagen circular */
+    border: 4px solid var(--color-gold); /* Borde dorado */
+    width: 120px;
+    height: 120px;
+    object-fit: cover; /* Asegura que la imagen llene el círculo */
+}
+
+.quote {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #fff; /* Más blanco para la cita */
+    margin: 20px 0 5px 0;
+}
+
+.author {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--color-gold);
+    margin: 0;
+}
+
+/* Biografía */
+.bio-section {
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Letra capital (como en la bio de Aphelios) */
+.drop-cap {
+    font-family: var(--font-title);
+    font-size: 4.5rem;
+    color: var(--color-gold);
+    float: left; /* Hace que el texto fluya alrededor */
+    line-height: 0.8;
+    margin-right: 12px;
+    margin-top: 5px;
+}
+
+.bio-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: 2px solid var(--color-gold);
+    color: var(--color-gold);
+    background-color: transparent;
+    font-family: var(--font-title);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: all 0.3s ease; /* Animación suave */
+}
+
+/* Efecto al pasar el mouse */
+.bio-button:hover {
+    background-color: var(--color-gold);
+    color: var(--color-bg);
+}
+
+
+/* --- 5. Columna Derecha --- */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Espacio entre el rol y la región */
+}
+
+.info-box {
+    text-align: left;
+    border-left: 3px solid var(--color-gold); /* Línea dorada lateral */
+    padding-left: 20px;
+}
+
+.info-label {
+    display: block;
+    font-family: var(--font-title);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.info-icon {
+    width: 60px; /* Tamaño del icono de rol */
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.region-icon {
+    /* Estilo diferente para la imagen de región, que es más grande */
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+}
+
+.right-column h5 {
+    font-family: var(--font-title);
+    color: var(--color-gold);
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+/* --- 6. Responsividad (para móviles) --- */
+@media (max-width: 900px) {
+    .main-content {
+        /* Apila las columnas una sobre otra */
+        grid-template-columns: 1fr; 
+    }
+    
+    .banner h1 {
+        font-size: 2.5rem;
+    }
+
+    /* Cambia el orden para que el contenido central
+       aparezca primero en móviles */
+    .center-column { order: 1; }
+    .left-column { order: 2; }
+    .right-column { order: 3; }
+
+    .info-box {
+        text-align: center;
+        border-left: none;
+        border-top: 3px solid var(--color-gold);
+        padding-left: 0;
+        padding-top: 20px;
+    }
+}
